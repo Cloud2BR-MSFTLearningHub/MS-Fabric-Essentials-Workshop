@@ -1,5 +1,16 @@
 # Terraform deployment of Azure resources needed for the workshop
 
+> **Historical sample; do not apply as-is.** The configuration uses an old
+> beta Fabric provider and has not been validated against current providers. It
+> assumes an interactive Entra user and includes a Windows PowerShell-only
+> provisioner. Review and update it in a test environment before use, or use
+> the [official Fabric Terraform quickstarts](https://github.com/microsoft/fabric-terraform-quickstart).
+> Azure resources incur charges. The SQL administrator password can be stored
+> in Terraform state even when marked sensitive; protect state and never commit
+> credentials. The optional remote backend must be provisioned independently
+> before initialization; a storage account created by the same configuration
+> cannot bootstrap its own backend.
+
 Costa Rica
 
 [![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/)

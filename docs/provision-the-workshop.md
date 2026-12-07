@@ -1,6 +1,6 @@
 # Provision the workshop
 
-The workshop supports two equivalent infrastructure paths. Choose one before beginning the hands-on labs, then continue through the learning sequence.
+The workshop describes portal and historical Terraform paths. The Terraform sample needs review and updating before use; they should not be assumed equivalent.
 
 ## Choose a path
 
@@ -20,7 +20,7 @@ flowchart TD
 
 ## Terraform quick start
 
-The repository's Terraform configuration provisions Microsoft Fabric capacity and a public-network SQL Server/database used by the workshop. Review `terraform.tfvars` carefully, especially the administrator principal and SKU, before applying changes.
+The historical Terraform configuration targets Fabric capacity and an Azure SQL Server/database. **Do not apply it as-is**: it uses an old beta provider, assumes an interactive Entra user, and includes a Windows-only provisioner. Use the [official Fabric Terraform quickstarts](https://github.com/microsoft/fabric-terraform-quickstart) or update and validate the sample in a test environment first. Protect Terraform state, which can contain secrets, and configure any remote backend independently before initialization.
 
 ```sh
 cd Terraform/src
@@ -31,7 +31,7 @@ terraform apply -var-file terraform.tfvars
 ```
 
 !!! danger
-    The supplied templates can use an F64 capacity. Review the selected SKU and cost implications, pause capacity when it is not needed, and remove the resource group after finishing the workshop.
+    The supplied templates can use an F64 capacity. Review the selected SKU, costs, and network exposure. Pause capacity when not needed, and remove only workshop resources after reviewing the destruction plan and confirming ownership.
 
 ## Provisioning walkthrough
 
