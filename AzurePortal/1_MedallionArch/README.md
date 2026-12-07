@@ -50,7 +50,7 @@ Last updated: 2025-10-15
 > This demo will be created step by step. Please note that Microsoft Fabric already assists by setting up the medallion flow for you.
 
 > [!IMPORTANT]
-> If you are not able to see the `auto-create report` option neither `copilot` be aware you need to enable AI features in your tenant, click [here](https://github.com/Cloud2BR-MSFTLearningHub/DemosScenarios-TechTalks/blob/main/0_Azure/2_AzureAnalytics/0_Fabric/demos/6_PBiCopilot.md#tenant-configuration) to see how.
+> Auto-create report and Copilot are different experiences. For automatic reports, see [Power BI quick reports](https://learn.microsoft.com/en-us/power-bi/create-reports/service-interact-quick-report); for Copilot, check its [tenant and capacity prerequisites](https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-enable-fabric).
 
 
 <img width="550" alt="image" src="https://github.com/user-attachments/assets/7eec0098-7b7b-453c-9dbb-ee1a6390577b">
@@ -150,7 +150,7 @@ VALUES
 https://github.com/user-attachments/assets/357184bf-cc49-4311-84d4-6369514b3366
 
 > [!IMPORTANT]
-> Besides using Data pipelines to bring your SQL information, you can also leverage Microsoft Fabric's mirrored SQL capability. This feature allows you to create a mirrored copy of your SQL database, improving data availability, reliability, and disaster recovery. By maintaining a synchronized copy of your database in a different location, it ensures that your data is always accessible, even in the event of a failure or outage.
+> Depending on the source, Fabric mirroring can replicate data to OneLake for analytics. It is not a substitute for source backups or a disaster recovery plan; see [mirroring documentation](https://learn.microsoft.com/en-us/fabric/mirroring/overview) for supported sources and limitations.
 
 > [!NOTE]
 > `The mirroring process can involve both inbound and outbound connections`. Inbound connections refer to data coming into Azure from external sources, such as an on-premises SQL database being mirrored in Azure. Outbound connections, on the other hand, refer to data going out from Azure to external destinations, like mirroring an Azure SQL database to Microsoft Fabric. This setup allows for seamless data flow and integration across different platforms, ensuring data consistency and availability. <br/> <br/>

@@ -47,7 +47,7 @@ Last updated: 2025-10-15
 ## Overview
 
 > [!Note]
-> `Ownership and Deployment`: In Microsoft Fabric, only the owner of an artifact can deploy it. Non-owner admins do not have the permissions to deploy artifacts. You can create a service principal to act like an owner, allowing it to deploy artifacts on behalf of the actual owner. This ensures that deployment tasks can be automated and managed efficiently without compromising security. <br/> <br/>
+> `Ownership and Deployment`: Deployment requires the appropriate pipeline, workspace, and item permissions. Creating a deployment rule requires ownership of the item; this is not a blanket rule that only item owners can deploy. See [deployment rules](https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules) and the [deployment process](https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/understand-the-deployment-process). <br/> <br/>
 > `Deployment Rules for Notebooks and Pipelines`: You can add `deployment rules` for notebooks and pipelines in Microsoft Fabric. Deployment rules `can be configured to manage different stages (development, test, production)` and to change content settings during deployment. For notebooks, you can set rules to specify the default lakehouse, which helps avoid manual changes to source and destination references post-deployment.
 
 Process Overview:
@@ -123,16 +123,16 @@ Process Overview:
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/e1f88782-ddc6-4fb8-947a-af23b92a8415" />
 
 
-### Auto-Generate Report with Copilot
+### Auto-Create a Report
 
 > [!NOTE]
-> Ensure you have the necessary permissions and settings enabled for Copilot to access and use your data.
+> Auto-create report and Copilot are distinct experiences. See [Power BI quick reports](https://learn.microsoft.com/en-us/power-bi/create-reports/service-interact-quick-report) and verify access and current requirements.
 
-1. Use Copilot to create a report based on your dataset. In your workspace, click on `...` over your semantic model and select `Auto-create report`:
+1. In your workspace, click on `...` over your semantic model and select `Auto-create report`, if available:
 
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/19718d27-7385-45a8-8aeb-2a6409490c61">
 
-2. The outcome will depend on the information you provide in this case. Copilot automatically generated this report for me; you can continue editing:
+2. Review the automatically generated report and continue editing:
 
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/9f4bdd42-8ac5-43ea-9af9-32828b59b4a7" />
 

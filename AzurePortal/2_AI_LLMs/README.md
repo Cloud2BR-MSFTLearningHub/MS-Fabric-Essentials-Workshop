@@ -1,5 +1,12 @@
 # Microsoft Fabric: Highlights into AI/LLMs
 
+> **Historical lab:** The notebook, package versions, cluster instructions,
+> API version, and LangChain examples below have not been validated against
+> current Fabric runtimes and may not run as written. Do not paste credentials
+> into notebooks. Use the current [Fabric environment documentation](https://learn.microsoft.com/en-us/fabric/data-engineering/create-and-use-environment)
+> and [Microsoft Foundry quickstart](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code)
+> for supported configuration and authentication.
+
 Costa Rica
 
 [![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/)

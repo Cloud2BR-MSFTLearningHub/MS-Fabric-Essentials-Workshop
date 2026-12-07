@@ -22,7 +22,7 @@ flowchart LR
 
 ## Lab notebook
 
-The [Fabric LLM overview sample notebook](https://github.com/Cloud2BR-MSFTLearningHub/MS-Fabric-Essentials-Workshop/blob/main/AzurePortal/2_AI_LLMs/src/fabric-llms-overview_sample.ipynb) contains the runnable example. Work through it only after configuring the required Fabric, Azure OpenAI, identity, and network access settings described in the [AI and LLMs guide](https://github.com/Cloud2BR-MSFTLearningHub/MS-Fabric-Essentials-Workshop/blob/main/AzurePortal/2_AI_LLMs/README.md).
+The [Fabric LLM overview sample notebook](https://github.com/Cloud2BR-MSFTLearningHub/MS-Fabric-Essentials-Workshop/blob/main/AzurePortal/2_AI_LLMs/src/fabric-llms-overview_sample.ipynb) is a historical example, not a verified current lab. Its packages and APIs may require migration. See the [AI and LLMs guide](https://github.com/Cloud2BR-MSFTLearningHub/MS-Fabric-Essentials-Workshop/blob/main/AzurePortal/2_AI_LLMs/README.md) for current references.
 
 !!! warning
     Do not send sensitive or regulated data to external model endpoints without an approved data-handling design. Validate identities, tenant settings, access controls, regional availability, and model usage costs.
