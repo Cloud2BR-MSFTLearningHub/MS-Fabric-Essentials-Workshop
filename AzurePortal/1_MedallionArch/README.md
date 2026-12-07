@@ -153,9 +153,10 @@ https://github.com/user-attachments/assets/357184bf-cc49-4311-84d4-6369514b3366
 > Depending on the source, Fabric mirroring can replicate data to OneLake for analytics. It is not a substitute for source backups or a disaster recovery plan; see [mirroring documentation](https://learn.microsoft.com/en-us/fabric/mirroring/overview) for supported sources and limitations.
 
 > [!NOTE]
-> `The mirroring process can involve both inbound and outbound connections`. Inbound connections refer to data coming into Azure from external sources, such as an on-premises SQL database being mirrored in Azure. Outbound connections, on the other hand, refer to data going out from Azure to external destinations, like mirroring an Azure SQL database to Microsoft Fabric. This setup allows for seamless data flow and integration across different platforms, ensuring data consistency and availability. <br/> <br/>
-> `For example, both Azure SQL Database and Microsoft Fabric are Microsoft products. However, the concept of outbound connections still applies because the data is moving from one service (Azure SQL Database) to another service (Microsoft Fabric), even though they are both within the Microsoft ecosystem. This movement of data is considered outbound because it is leaving the Azure SQL Database environment and entering the Microsoft Fabric environment`. <br/> <br/>
-> Under the Zero Trust Architecture, both inbound and outbound connections are treated with the same level of scrutiny and security protocols. This means that whether the connection is inbound or outbound, it is subject to strict verification processes to ensure it is safe and authorized. Key principles of Zero Trust include verification of every access request, least privilege access, continuous monitoring, and micro-segmentation. By applying these principles, Azure ensures that both inbound and outbound connections are secure, reducing the risk of unauthorized access and data breaches.
+> Network direction and access requirements depend on the source, connection
+> method, and deployment. Follow the source-specific mirroring prerequisites,
+> firewall, identity, and networking guidance; data movement alone does not
+> determine which side initiates a connection.
 
 
 https://github.com/user-attachments/assets/2a64762a-f120-4448-b0fb-7a49f4d1bedb
@@ -199,16 +200,16 @@ https://github.com/user-attachments/assets/2a64762a-f120-4448-b0fb-7a49f4d1bedb
 4. **Write to Silver Layer**: Write the cleaned and transformed data to the Silver lakehouse.
    - Use the `write.format("delta").save()` method to save the data to the `cleansed_Silver` lakehouse.
 
-      > **PySpark Code to Move Data from Bronze to Silver**:
+      > **PySpark example:** Replace the placeholders and validate paths, permissions, and schema in a test workspace. `overwrite` replaces the destination table data; do not use it on production data without an approved plan. See [OneLake access](https://learn.microsoft.com/en-us/fabric/onelake/onelake-access-api) for path formats.
         ```python
-        # Read data from the Bronze layer
-        bronze_df = spark.read.format("delta").load("abfss://<your-container-name>@<your-storage-account-name>.dfs.core.windows.net/<your-bronze-lakehousename>.Lakehouse/Tables/<table name>")
+        # Replace workspace, lakehouse, and table names with your own values.
+        bronze_df = spark.read.format("delta").load("abfss://<workspace>@onelake.dfs.fabric.microsoft.com/<bronze>.Lakehouse/Tables/<table>")
 
         # Perform transformations (if any)
         silver_df = bronze_df  # Assuming no transformations for simplicity
         
         # Write data to the Silver layer
-        silver_df.write.mode("overwrite").option("mergeSchema", "true").format("delta").save("abfss://<your-container-name>@<your-storage-account-name>.dfs.core.windows.net/<your-silver-lakehousename>.Lakehouse/Tables/<table_name>")
+        silver_df.write.mode("overwrite").format("delta").save("abfss://<workspace>@onelake.dfs.fabric.microsoft.com/<silver>.Lakehouse/Tables/<table>")
         ```
   
         <img width="550" alt="image" src="https://github.com/user-attachments/assets/16181f57-67b6-4141-8259-cf2ca0fc072e">
@@ -234,8 +235,10 @@ https://github.com/user-attachments/assets/2a64762a-f120-4448-b0fb-7a49f4d1bedb
 
         > **PySpark Code to Move Data from Silver to Gold**:
         ```python
-        # Read data from the Silver layer
-        silver_df = spark.read.format("delta").load("abfss://<your-container-name>@<your-storage-account-name>.dfs.core.windows.net/<your-silver-lakehouse>.Lakehouse/Tables/<table name>")
+        from pyspark.sql.functions import avg, sum
+
+        # Replace workspace, lakehouse, table, and column names with your own values.
+        silver_df = spark.read.format("delta").load("abfss://<workspace>@onelake.dfs.fabric.microsoft.com/<silver>.Lakehouse/Tables/<table>")
         
         # Perform aggregations
         gold_df = silver_df.groupBy("Name").agg(
@@ -245,22 +248,22 @@ https://github.com/user-attachments/assets/2a64762a-f120-4448-b0fb-7a49f4d1bedb
         )
         
         # Write data to the Gold layer
-        gold_df.write.mode("overwrite").option("mergeSchema", "true").format("delta").save("abfss://<your-container-name>@<your-storage-account-name>.dfs.core.windows.net/<your-gold-lakehouse name>.Lakehouse/Tables/<your table name>")
+        gold_df.write.mode("overwrite").format("delta").save("abfss://<workspace>@onelake.dfs.fabric.microsoft.com/<gold>.Lakehouse/Tables/<table>")
         ```
         <img width="550" alt="image" src="https://github.com/user-attachments/assets/d092d34f-86f5-4853-aea7-88ff4062f4af">
 
 ### Step 5: Set Up Pipelines for Orchestration
 1. **Create Pipelines**: Create pipelines to automate the movement of data from the Bronze layer to the Silver layer, and from the Silver layer to the Gold layer.
    - In Data Factory, create a new pipeline.
-   - Add a copy activity to move data from the `raw_Bronze` lakehouse to the `cleansed_Silver` lakehouse.
-   - Add another copy activity to move data from the `cleansed_Silver` lakehouse to the `curated_Gold` lakehouse.
+   - Add notebook or dataflow activities that execute the Bronze-to-Silver transformations.
+   - Add dependent activities that execute the Silver-to-Gold transformations. Copy activities move data but do not perform these transformations.
 2. **Schedule Pipelines**: Schedule these pipelines to run at appropriate intervals.
    - Set up triggers in Data Factory to run the pipelines on a schedule that aligns with your data freshness requirements.
    - Consider the frequency of data updates and the latency that is acceptable for your use case.
 
 ### Step 6: Enable Data Access for Reporting
 1. **Configure SQL Analytics Endpoint**:
-   - Validate if you have the SQL Analytics Endpoint configured, you can review it from workspace view, primarly is required for Gold layer to be accessible to your reporting tools. 
+   - Verify the lakehouse SQL analytics endpoint and its permissions if using a SQL-based reporting path. Direct Lake also supports a OneLake-based path; choose the appropriate [Direct Lake mode](https://learn.microsoft.com/en-us/power-bi/enterprise/directlake-overview) and requirements.
 
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/77b4cbf9-6dba-4cc5-bc20-5755ae14bc8b">
 
@@ -288,7 +291,7 @@ https://github.com/user-attachments/assets/2a64762a-f120-4448-b0fb-7a49f4d1bedb
 
         <img width="550" alt="image" src="https://github.com/user-attachments/assets/1ae58ad5-8c91-452b-ad79-2e14e38c69a1">
 
-        > If you click `auto-create report` Copilot will create a draft report for you:
+        > If available, `auto-create report` generates a draft report; it is separate from Copilot:
         
         <img width="550" alt="image" src="https://github.com/user-attachments/assets/2c3403ca-0cde-4008-a8c1-ae3c92f196e8">
 
