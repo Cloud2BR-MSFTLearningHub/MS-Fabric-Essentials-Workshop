@@ -36,7 +36,7 @@ Last updated: 2025-10-15
     - [Create a Workspace](#create-a-workspace)
     - [Create a Lakehouse](#create-a-lakehouse)
     - [Create a New Semantic Model](#create-a-new-semantic-model)
-    - [Auto-Generate Report with Copilot](#auto-generate-report-with-copilot)
+    - [Auto-Create a Report](#auto-create-a-report)
     - [Create a Deployment Pipeline](#create-a-deployment-pipeline)
     - [Deploy to Production](#deploy-to-production)
 - [How to refresh the data](#how-to-refresh-the-data)
@@ -184,9 +184,9 @@ Process Overview:
 
 | **Type of Refresh**       | **Description**                                                                                                                                                                                                                     | **Details**                                                                                                                                                                                                                       |
 |---------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Scheduled Refresh**     | Automatically refreshes data at specified intervals to keep it up-to-date. This allows you to automatically refresh the data at specified intervals, ensuring that the data in the new stage is always up-to-date.                                                                                                                                                          | - Can be configured to run multiple times a day.<br>- Ensures data in the new stage is always current.                                                                                                                             |
+| **Scheduled Refresh**     | Refreshes supported items at configured intervals. | Monitor refresh failures and latency; a schedule does not guarantee that data is always current. |
 | **On-Demand Refresh**     | Allows immediate data refresh, triggered manually or programmatically.                                                                                                                                                              | - Can be done through workspace list or lineage views.<br>- Can be triggered via a pipeline containing a dataflow activity.                                                                                                        |
-| **Incremental Refresh**   | Refreshes only the data that has changed since the last refresh, improving efficiency. Click [here to understand more about incremental refresh](https://github.com/Cloud2BR-MSFTLearningHub/DemosScenarios-TechTalks/blob/main/0_Azure/2_AzureAnalytics/0_Fabric/demos/11_PBi_IncreRefresh.md)                                                                                                                                       | - **Evaluate Changes**: Checks for changes in the data source based on a DateTime column.<br>- **Retrieve Data**: Only changed data is retrieved and loaded.<br>- **Replace Data**: Updated data is processed and replaced.       |
+| **Incremental Refresh**   | Refreshes configured data partitions or periods to reduce work where supported. See [Dataflow Gen2 incremental refresh](https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-incremental-refresh). | Behavior and limitations depend on the item, source, and configuration; validate updates and late-arriving data. |
 
 Steps to Set Up Incremental Refresh:
 1. **Create or Open a Dataflow**: Start by creating a new Dataflow Gen2 or opening an existing one.

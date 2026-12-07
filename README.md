@@ -61,7 +61,7 @@ From [Microsoft Documentation](https://learn.microsoft.com/pt-br/fabric/fundamen
 For this workshop, you can set up your infrastructure using either of the following approaches:
 
 1. [Infrastructure via Azure Portal](./AzurePortal/): This approach involves creating the infrastructure and performing `all necessary steps through the Azure Portal` and its resources interface. 
-2. [Infrastructure via Terraform](./Terraform/): This approach focuses on `setting up the required infrastructure via Terraform`. It allows for source control of not only the solution code, connections, and setups `but also the infrastructure itself`.
+2. [Historical Terraform sample](./Terraform/): Review the limitations in the guide before use; it requires updating and validation against current providers.
 
 <div align="center">
   <img src="https://github.com/user-attachments/assets/16640052-7f57-443a-9efd-30855de5e231" alt="Centered Image" style="border: 2px solid #4CAF50; border-radius: 5px; padding: 5px;"/>
@@ -83,8 +83,8 @@ This is an introductory workshop on Microsoft Fabric. Please follow as described
 - If you're choosing the [Infrastructure via Azure Portal](./AzurePortal/):
     1. Go through [each section](#content) `from the start`.
 - If you're choosing the [Infrastructure via Terraform](./Terraform/) approach:
-  1. Please follow the [Terraform guide](https://github.com/Cloud2BR-MSFTLearningHub/MS-Fabric-Essentials-Workshop/blob/main/Terraform/README.md) to deploy the necessary Azure resources for the workshop.
-    2. Then, follow each [each section](#content) but `skip the creation of each resource`.
+  1. Read the [Terraform guide](https://github.com/Cloud2BR-MSFTLearningHub/MS-Fabric-Essentials-Workshop/blob/main/Terraform/README.md) and its limitations before considering the sample. Use current, validated infrastructure code.
+  2. After provisioning the required resources, continue with the lab sections and avoid recreating existing resources.
        
 ## Content 
 
@@ -100,7 +100,7 @@ This is an introductory workshop on Microsoft Fabric. Please follow as described
   - [Basic Usage of LangChain Transformer](./AzurePortal/2_AI_LLMs#basic-usage-of-langchain-transformer): Create a prompt template, set up an LLMChain, and configure the transformer to execute the processing chain.
   - Example of [Using LangChain for Large Scale Literature Review](./AzurePortal/2_AI_LLMs#using-langchain-for-large-scale-literature-review): This example is around extracting content from PDFs linked in arXiv papers and generating prompts for extracting specific information.
   - [Machine Learning Integration with Microsoft Fabric](./AzurePortal/2_AI_LLMs#machine-learning-integration-with-microsoft-fabric): Shows how to train and register machine learning models using Microsoft Fabric's native integration with the MLflow framework. This includes logging trained models, hyperparameters, and evaluation metrics. It also shows how to compare and filter machine learning models using MLflow, with an example using RandomForestRegressor.
-- [AI Skills](./AzurePortal/3_AISkills.md): Get insights on using AI skills within the platform.
+- [Fabric data agents](./AzurePortal/3_AISkills.md): Explore the feature previously known as AI skills.
 - `CI/CD`: Learn about continuous integration and continuous deployment, including [deployment pipelines](./AzurePortal/4_CICD/0_deployment-pipelines/) and [GitHub integration](./AzurePortal/4_CICD/1_github-integration.md).
 
 <div align="center">

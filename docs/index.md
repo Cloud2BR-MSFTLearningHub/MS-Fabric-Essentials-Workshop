@@ -1,6 +1,6 @@
 # Microsoft Fabric Essentials Workshop
 
-Microsoft Fabric brings data integration, engineering, warehousing, real-time analytics, data science, and Power BI together around OneLake. This workshop provides a guided foundation that can be completed through the Azure portal or with Terraform-managed infrastructure.
+Microsoft Fabric brings data integration, engineering, warehousing, real-time analytics, data science, and Power BI together around OneLake. This workshop provides a guided foundation using the Azure portal and includes a historical Terraform sample that requires review and updating before use.
 
 !!! warning
     This is learning material. Confirm current Microsoft Fabric availability, capacity SKUs, pricing, security, and governance requirements in [Microsoft Learn](https://learn.microsoft.com/fabric/) before production use.
@@ -42,7 +42,7 @@ Use deployment pipelines and Git integration to deliver Fabric content.
 flowchart LR
   A[Choose provisioning path] --> B[Learn Fabric foundations]
   B --> C[Build Bronze, Silver, and Gold data]
-  C --> D[Explore AI and AI skills]
+  C --> D[Explore AI and data agents]
   D --> E[Deliver with pipelines and Git]
 ```
 

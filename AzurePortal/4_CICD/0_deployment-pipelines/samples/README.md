@@ -10,7 +10,7 @@ Last updated: 2025-10-15
 ------------------------------------------
 
 > In this folder, you'll find some sample files that we'll be using throughout the demo.
-> `These files will help us illustrate the process of creating a workspace, setting up a lakehouse, defining a dataset schema, generating reports with Copilot, creating a semantic model, and deploying through a pipeline`.
+> These files help illustrate creating a workspace, setting up a lakehouse, defining a dataset schema, creating a semantic model and report, and deploying through a pipeline. Auto-create report and Copilot are separate features.
 
 <!-- START BADGE -->
 <div align="center">

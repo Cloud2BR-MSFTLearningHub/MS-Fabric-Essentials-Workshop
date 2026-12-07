@@ -29,7 +29,7 @@ flowchart TB
 
 ## Concepts to recognize
 
-- **Parquet and Delta:** open table formats used for efficient analytical storage and reliable table operations.
+- **Parquet and Delta Lake:** Parquet is a columnar file format; Delta Lake is a table format that adds a transaction log and reliable table operations over Parquet files.
 - **Shortcuts and mirroring:** connect to data without treating every scenario as a full copy-and-paste migration.
 - **V-Order and Z-Order:** storage and data-layout optimizations that can improve analytical performance for suitable workloads.
 - **Purview integration:** governance, discovery, security, lineage, and compliance remain part of the data platform lifecycle.

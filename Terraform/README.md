@@ -57,7 +57,7 @@ Last updated: 2025-10-15
 ├────── variables.tf
 ├────── provider.tf
 ├────── terraform.tfvars
-├────── remote-storage.tf
+├────── optional/remote-storage.tf
 ├────── outputs.tf
 ```
 
@@ -65,10 +65,12 @@ Last updated: 2025-10-15
 - variables.tf `(Variable definitions)`: This file is used to define variables that can be used throughout your Terraform configuration. By using variables, you can make your configuration more flexible and reusable. For example, you can define variables for resource names, sizes, and other parameters that might change between environments.
 - provider.tf `(Provider configurations)`: Providers are plugins that Terraform uses to interact with cloud providers, SaaS providers, and other APIs. This file specifies which providers (e.g., AWS, Azure, Google Cloud) you are using and any necessary configuration for them, such as authentication details.
 - terraform.tfvars `(Variable values)`: This file contains the actual values for the variables defined in `variables.tf`. By separating variable definitions and values, you can easily switch between different sets of values for different environments (e.g., development, staging, production) without changing the main configuration files.
-- remote-storage.tf `(Remote state storage configuration)`: Terraform uses a state file to keep track of the resources it manages. This file configures remote state storage, which allows you to store the state file in a remote location (e.g., an S3 bucket, Azure Blob Storage). Remote state storage is crucial for collaboration and ensuring that the state file is not lost or corrupted.
+- optional/remote-storage.tf `(Optional backend example)`: This file is in a subdirectory and is not loaded by Terraform in `src`. A remote backend must be provisioned and configured separately before `terraform init`; follow the [AzureRM backend documentation](https://developer.hashicorp.com/terraform/language/backend/azurerm).
 - outputs.tf `(Output values)`: This file defines the output values that Terraform should return after applying the configuration. Outputs are useful for displaying information about the resources created, such as IP addresses, resource IDs, and other important details. They can also be used as inputs for other Terraform configurations or scripts.
 
 ## Finding `admin_principal_id` Using Azure CLI
+
+> The current configuration declares `admin_principal_id` but does not use it to configure the Fabric capacity. Do not rely on this value to assign an administrator; review the actual configuration before deployment.
 
 > The `admin_principal_id` is typically the Object ID of a user, group, or service principal in Azure Active Directory (AAD). You can find this ID in the Azure portal or by using the Azure CLI.
 
@@ -98,7 +100,7 @@ graph TD;
     C -->|Delete Resource if needed| F[terraform destroy]
 ```
 > [!IMPORTANT]
-> Please modify `terraform.tfvars` with your information, then run the following flow. If you need more visual guidance, please check the video that illustrates the provisioning steps. Be aware that the template uses an F64 Fabric capacity as SKU. Once deployed and activated, you can pause your capacity after you finish or delete the whole resource group after the workshop is completed.
+> The following steps are historical. Update and validate the configuration before running it. Review capacity SKU, costs, state security, and network exposure. When cleaning up, review the plan and delete only workshop resources whose ownership you have confirmed.
 
 https://github.com/user-attachments/assets/1ab31707-6f4c-4ec7-9e92-5d5cc96ac5bb
 
